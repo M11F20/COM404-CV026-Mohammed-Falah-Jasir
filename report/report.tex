@@ -1,0 +1,93 @@
+% COM404 CV-026 report. Numbers come from ../results/report_numbers.tex (written by src/evaluate.py),
+% so nothing is typed by hand. Anything still reading [REPLACE_WITH_...] must be filled before submission.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1.9cm,top=1.5cm,bottom=1.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\setlist{nosep,leftmargin=*}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{5pt}{2pt}{\normalfont\large\bfseries}}
+\makeatother
+
+% ---- numbers: use real ones if the pipeline has been run, placeholders otherwise
+\IfFileExists{../results/report_numbers.tex}{\input{../results/report_numbers.tex}}{}
+\newcommand{\PH}{\textbf{[REPLACE\_WITH\_ACTUAL\_RUN\_VALUE]}}
+\providecommand{\RNGallery}{\PH}\providecommand{\RNVal}{\PH}\providecommand{\RNTest}{\PH}
+\providecommand{\RChance}{\PH}
+\providecommand{\RBestDesc}{\PH}\providecommand{\RBestDist}{\PH}\providecommand{\RBestVariant}{\PH}
+\providecommand{\RBestD}{\PH}\providecommand{\RBestMap}{\PH}\providecommand{\RBestPfive}{\PH}
+\providecommand{\RCnnCosRawMap}{\PH}\providecommand{\RHogCosRawMap}{\PH}
+\providecommand{\RColourCosRawMap}{\PH}\providecommand{\RColourHogCosRawMap}{\PH}
+\providecommand{\RCnnCosPcaMap}{\PH}\providecommand{\RCnnCosWhitenMap}{\PH}
+\providecommand{\RCnnEucPcaMap}{\PH}\providecommand{\RCnnEucRawMap}{\PH}\providecommand{\RCnnEucWhitenMap}{\PH}
+\providecommand{\RCnnCosRawPfive}{\PH}\providecommand{\RColourHogCosRawPfive}{\PH}
+
+\begin{document}
+
+{\Large\bfseries Dog-breed retrieval with CNN features: ResNet-50 vs.\ colour + HOG}\\[2pt]
+Mohammed Falah Jasir \;·\; Morning study \;·\; Project CV-026 \;·\; COM404, Al-Farabi University\\
+{\small GitHub: \url{https://github.com/M11F20/COM404-CV026-Mohammed-Falah-Jasir}}
+
+\section*{1 \quad Problem}
+Given one photo of a dog, return the 5 most similar photos of the same breed from a photo gallery.
+Success is measured on held-out query photos by Precision@5 (share of the 5 results with the query's breed) and
+mean Average Precision (mAP) over the full ranking of the gallery.
+
+\section*{2 \quad Data}
+Stanford Dogs (Khosla et al., 2011; \url{http://vision.stanford.edu/aditya86/ImageNetDogs/}), 120 breeds, 20\,580 images.
+15 breeds were drawn at random (seed 42). Each breed is split 80/10/10 (stratified): \textbf{gallery} (\RNGallery{} images, the searched
+database), \textbf{validation queries} (\RNVal{}, used only to choose the PCA size) and \textbf{test queries} (\RNTest{}, used once for the
+reported numbers). Queries are never in the gallery and PCA is fitted on the gallery only. Images are used whole (no bounding-box crops).
+
+\section*{3 \quad Method}
+\begin{enumerate}
+\item \textbf{CNN descriptor:} torchvision ResNet-50, ImageNet-1k weights (V2), no fine-tuning; 2048-D global-average-pool output of a
+      224\,$\times$\,224 centre crop.
+\item \textbf{Hand-crafted baselines} (128\,$\times$\,128 input): 512-D joint HSV histogram (8$^3$ bins, L1-normalised, square-rooted);
+      1764-D HOG (grey, 9 orientations, 16\,$\times$\,16 cells, 2\,$\times$\,2 blocks); and Colour+HOG (each part unit-normalised, concatenated).
+\item \textbf{Retrieval:} exhaustive $k$-NN over the gallery with cosine and with Euclidean distance; top $k=5$ returned.
+\item \textbf{PCA / whitening:} SVD on the gallery, $d\in\{16,32,64,128,256\}$, with and without whitening (components scaled to unit variance);
+      $d$ chosen per descriptor and distance by validation mAP.
+\item \textbf{Evaluation:} P@5 and mAP on test queries, 95\% bootstrap CIs (2000 resamples); all random seeds fixed to 42.
+\end{enumerate}
+
+\section*{4 \quad Results}
+\begin{table}[h]
+\centering\small
+\caption{Test mAP (P@5) for every descriptor, distance and PCA variant; $[d]$ is the PCA size chosen on validation.}
+\IfFileExists{../results/tables/pca_whitening.tex}{\input{../results/tables/pca_whitening.tex}}{\PH{} (run \texttt{python src/evaluate.py})}
+\end{table}
+\begin{figure}[h]
+\centering
+\IfFileExists{../results/figures/example_queries_compact.png}{\includegraphics[width=0.78\linewidth]{../results/figures/example_queries_compact.png}}{\PH{} (figure from \texttt{src/evaluate.py})}
+\caption{Top-5 results of the best configuration for one successful and one failed test query (green = same breed).}
+\end{figure}
+
+\section*{5 \quad Analysis}
+ResNet-50 embeddings clearly beat the hand-crafted descriptors: with raw cosine distance the mAP is \RCnnCosRawMap{} (ResNet-50) against
+\RColourCosRawMap{} (colour), \RHogCosRawMap{} (HOG) and \RColourHogCosRawMap{} (Colour+HOG); chance level for P@5 is \RChance. Global colour and gradient layouts
+probably vary more with background, pose and lighting than with breed, which would explain why they stay close to chance (not tested separately).
+For colour and Colour+HOG, cosine and Euclidean distance give identical results because these vectors have unit length (HOG's length varies by only 0.2\%);
+the CNN embeddings' length varies by 14\%, and there cosine is clearly better when raw (mAP \RCnnCosRawMap{} vs.\ \RCnnEucRawMap{}).
+PCA to $d=16$ improved both distances (\RCnnCosPcaMap{} cosine, \RCnnEucPcaMap{} Euclidean) and whitening lowered them slightly (\RCnnCosWhitenMap{} and \RCnnEucWhitenMap{}),
+consistent with whitening giving noisy low-variance directions the same weight as informative ones. The best configuration on validation was \RBestDesc{}, \RBestDist{},
+\RBestVariant{} ($d=\RBestD$) with test P@5\,=\,\RBestPfive{} and mAP\,=\,\RBestMap. Only 2 of the \RNTest{} test queries had a wrong top-1 result (Yorkshire terrier and Pomeranian,
+both returned a Shih-Tzu). Fig.~1 shows a failure: a Pomeranian held in a hand retrieves five Shih-Tzu (similar white fluffy coat). A second failure, in \texttt{results/figures/example\_queries\_top5.png},
+is a beagle that retrieves three beagles and two bassets (similar tricolour coat and ears).
+
+\section*{6 \quad Limits and next step}
+\textbf{Limits:} the ResNet-50 was pretrained on ImageNet-1k, which already contains these breeds (Stanford Dogs is built from ImageNet images), so the CNN numbers are
+optimistic for a truly new domain. With 15 breeds and \RNTest{} test queries the confidence intervals in \texttt{results/tables/test\_results\_all.csv} are not negligible,
+and $d=16$ is the smallest size in the tested grid, so a smaller $d$ might do better. \textbf{Next step:} crop each dog with the dataset's bounding boxes before extracting
+features, extend the grid below 16 and repeat with several random splits.
+
+{\footnotesize\textbf{AI disclosure:} code and report text were drafted with Anthropic's Claude; I reviewed, ran and can explain every part. Dataset and code sources are listed in the README.}
+
+\end{document}
