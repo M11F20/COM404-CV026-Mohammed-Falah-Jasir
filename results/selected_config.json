@@ -1,0 +1,179 @@
+{
+  "best_overall": {
+    "descriptor": "cnn",
+    "distance": "cosine",
+    "variant": "pca",
+    "d": 16,
+    "val_map": 0.9850421013082847
+  },
+  "selected": [
+    {
+      "descriptor": "cnn",
+      "distance": "cosine",
+      "variant": "pca",
+      "d": 16,
+      "val_map": 0.9850421013082847
+    },
+    {
+      "descriptor": "cnn",
+      "distance": "euclidean",
+      "variant": "pca",
+      "d": 16,
+      "val_map": 0.9798571371800425
+    },
+    {
+      "descriptor": "cnn",
+      "distance": "cosine",
+      "variant": "pca_whiten",
+      "d": 16,
+      "val_map": 0.9723561905889165
+    },
+    {
+      "descriptor": "cnn",
+      "distance": "cosine",
+      "variant": "raw",
+      "d": 2048,
+      "val_map": 0.963172200386585
+    },
+    {
+      "descriptor": "cnn",
+      "distance": "euclidean",
+      "variant": "pca_whiten",
+      "d": 16,
+      "val_map": 0.9605743649802198
+    },
+    {
+      "descriptor": "cnn",
+      "distance": "euclidean",
+      "variant": "raw",
+      "d": 2048,
+      "val_map": 0.9059814861222303
+    },
+    {
+      "descriptor": "colour_hog",
+      "distance": "cosine",
+      "variant": "pca",
+      "d": 256,
+      "val_map": 0.0969852059749555
+    },
+    {
+      "descriptor": "colour",
+      "distance": "cosine",
+      "variant": "pca",
+      "d": 32,
+      "val_map": 0.09584027513997538
+    },
+    {
+      "descriptor": "colour_hog",
+      "distance": "euclidean",
+      "variant": "pca",
+      "d": 32,
+      "val_map": 0.09381198661997942
+    },
+    {
+      "descriptor": "colour",
+      "distance": "euclidean",
+      "variant": "pca",
+      "d": 16,
+      "val_map": 0.09324959380857935
+    },
+    {
+      "descriptor": "colour_hog",
+      "distance": "cosine",
+      "variant": "raw",
+      "d": 2276,
+      "val_map": 0.09316070274739446
+    },
+    {
+      "descriptor": "colour_hog",
+      "distance": "euclidean",
+      "variant": "raw",
+      "d": 2276,
+      "val_map": 0.09316070274739446
+    },
+    {
+      "descriptor": "colour",
+      "distance": "cosine",
+      "variant": "raw",
+      "d": 512,
+      "val_map": 0.09235034952565041
+    },
+    {
+      "descriptor": "colour",
+      "distance": "euclidean",
+      "variant": "raw",
+      "d": 512,
+      "val_map": 0.09235034952565041
+    },
+    {
+      "descriptor": "colour_hog",
+      "distance": "cosine",
+      "variant": "pca_whiten",
+      "d": 16,
+      "val_map": 0.09095123153268256
+    },
+    {
+      "descriptor": "colour",
+      "distance": "cosine",
+      "variant": "pca_whiten",
+      "d": 16,
+      "val_map": 0.09080321509041243
+    },
+    {
+      "descriptor": "colour",
+      "distance": "euclidean",
+      "variant": "pca_whiten",
+      "d": 16,
+      "val_map": 0.0886640609260938
+    },
+    {
+      "descriptor": "colour_hog",
+      "distance": "euclidean",
+      "variant": "pca_whiten",
+      "d": 16,
+      "val_map": 0.08866118541498293
+    },
+    {
+      "descriptor": "hog",
+      "distance": "cosine",
+      "variant": "pca",
+      "d": 256,
+      "val_map": 0.08068415033484093
+    },
+    {
+      "descriptor": "hog",
+      "distance": "cosine",
+      "variant": "pca_whiten",
+      "d": 32,
+      "val_map": 0.07995059168104504
+    },
+    {
+      "descriptor": "hog",
+      "distance": "euclidean",
+      "variant": "pca",
+      "d": 64,
+      "val_map": 0.07868587291536822
+    },
+    {
+      "descriptor": "hog",
+      "distance": "euclidean",
+      "variant": "pca_whiten",
+      "d": 16,
+      "val_map": 0.07842447054272852
+    },
+    {
+      "descriptor": "hog",
+      "distance": "euclidean",
+      "variant": "raw",
+      "d": 1764,
+      "val_map": 0.07818941172398275
+    },
+    {
+      "descriptor": "hog",
+      "distance": "cosine",
+      "variant": "raw",
+      "d": 1764,
+      "val_map": 0.07818793183982675
+    }
+  ]
+}
