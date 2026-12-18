@@ -1,0 +1,16 @@
+,Shih-Tzu,basset,beagle,borzoi,Scottish deerhound,Yorkshire terrier,Airedale,Boston bull,standard schnauzer,curly-coated retriever,Irish setter,Brittany spaniel,groenendael,Appenzeller,Pomeranian
+Shih-Tzu,21,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+basset,0,17,0,0,0,0,0,0,0,0,0,0,0,0,0
+beagle,0,0,20,0,0,0,0,0,0,0,0,0,0,0,0
+borzoi,0,0,0,15,0,0,0,0,0,0,0,0,0,0,0
+Scottish deerhound,0,0,0,0,24,0,0,0,0,0,0,0,0,0,0
+Yorkshire terrier,1,0,0,0,0,16,0,0,0,0,0,0,0,0,0
+Airedale,0,0,0,0,0,0,20,0,0,0,0,0,0,0,0
+Boston bull,0,0,0,0,0,0,0,18,0,0,0,0,0,0,0
+standard schnauzer,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0
+curly-coated retriever,0,0,0,0,0,0,0,0,0,15,0,0,0,0,0
+Irish setter,0,0,0,0,0,0,0,0,0,0,15,0,0,0,0
+Brittany spaniel,0,0,0,0,0,0,0,0,0,0,0,15,0,0,0
+groenendael,0,0,0,0,0,0,0,0,0,0,0,0,15,0,0
+Appenzeller,0,0,0,0,0,0,0,0,0,0,0,0,0,15,0
+Pomeranian,1,0,0,0,0,0,0,0,0,0,0,0,0,0,21
